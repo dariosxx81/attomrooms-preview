@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin WordPress — Configurazione Vachr (ATTOM ROOMS)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Lato',sans-serif; background:#f0f0f1; color:#1d2327; }
+    .topbar { background:#111; color:#fff; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #CFAA51; }
+    .topbar a { color:#CFAA51; text-decoration:none; font-weight:700; font-size:13px; }
+    .wp-wrap { display:grid; grid-template-columns:230px 1fr; min-height:calc(100vh - 48px); }
+    .wp-side { background:#1d2327; color:#c3c4c7; padding:20px 0; font-size:13px; }
+    .wp-side .item { padding:10px 20px; display:block; color:#c3c4c7; text-decoration:none; }
+    .wp-side .item.active { background:#2271b1; color:#fff; font-weight:700; }
+    .wp-main { padding:28px 32px; max-width:1100px; }
+    .card { background:#fff; border:1px solid #c3c4c7; border-radius:4px; padding:20px 24px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .card h2 { font-family:'Belleza',serif; font-size:22px; font-weight:400; color:#111; margin-bottom:14px; border-bottom:1px solid #eee; padding-bottom:8px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #f0f0f1; }
+    th { background:#f6f7f7; font-weight:700; }
+    input.price { padding:5px 8px; border:1px solid #8c8f94; border-radius:3px; width:95px; font-weight:700; }
+    .badge-ok { background:#ecfdf5; color:#065f46; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    .badge-no { background:#fee2e2; color:#991b1b; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    @media (max-width:768px) { .wp-wrap { grid-template-columns:1fr; } .wp-side { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>ATTOM ROOMS</strong> — Guida Visiva Pannello Admin (Vachr)</div>
+    <a href="index.html">← Torna al Sito</a>
+  </div>
+  <div class="wp-wrap">
+    <aside class="wp-side">
+      <div style="padding:0 20px 14px; color:#CFAA51; font-weight:700;">WordPress Admin</div>
+      <span class="item">Bacheca</span>
+      <span class="item">Articoli (Magazine)</span>
+      <span class="item active">Vachr — Prenotazioni</span>
+      <span class="item">↳ Unità &amp; Calendari</span>
+      <span class="item">↳ Tariffe Stagionali</span>
+      <span class="item">↳ Servizi Extra</span>
+      <span class="item">↳ Sincronizzazione iCal</span>
+      <span class="item">Rank Math SEO</span>
+    </aside>
+    <main class="wp-main">
+      <div class="card">
+        <h2>1. Tariffe Stagionali &amp; Disponibilità per Data (Vachr → Unità / Calendario)</h2>
+        <p style="font-size:14px; color:#555; margin-bottom:14px;">Per ogni camera puoi impostare prezzi diversi per intervallo di date oppure bloccare manualmente singole giornate.</p>
+        <table>
+          <thead><tr><th>Camera</th><th>Dal</th><th>Al</th><th>Prezzo / Notte</th><th>Stato</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Camera Etna</strong></td><td>02/12/2026</td><td>06/12/2026</td><td><input class="price" value="100,00 €"></td><td><span class="badge-ok">Disponibile</span></td></tr>
+            <tr><td><strong>Camera Etna</strong></td><td>07/12/2026</td><td>31/12/2026</td><td><input class="price" value="200,00 €"></td><td><span class="badge-ok">Alta Stagione</span></td></tr>
+            <tr><td><strong>Camera Scirocco</strong></td><td>01/01/2027</td><td>31/03/2027</td><td><input class="price" value="110,00 €"></td><td><span class="badge-ok">Tariffa Base</span></td></tr>
+            <tr><td><strong>Il Molo di Levante</strong></td><td>15/08/2026</td><td>16/08/2026</td><td>—</td><td><span class="badge-no">Bloccata</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>2. Tassa di Soggiorno &amp; Servizi Extra (Vachr → Servizi)</h2>
+        <p style="font-size:14px; color:#555; margin-bottom:14px;">Modifica in qualsiasi momento nomi, importi, modalità di calcolo e obbligatorietà degli extra mostrati al checkout.</p>
+        <table>
+          <thead><tr><th>Servizio</th><th>Calcolo</th><th>Prezzo</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td>Tassa di soggiorno (Comune di Catania)</td><td>Per persona / notte</td><td><input class="price" value="2,00 €"></td><td>Obbligatorio</td></tr>
+            <tr><td>Transfer Aeroporto Catania Fontanarossa</td><td>Per soggiorno</td><td><input class="price" value="40,00 €"></td><td>Opzionale</td></tr>
+            <tr><td>Rosa in camera</td><td>Per soggiorno</td><td><input class="price" value="10,00 €"></td><td>Opzionale</td></tr>
+            <tr><td>Mazzo di fiori in camera</td><td>Per soggiorno</td><td><input class="price" value="30,00 €"></td><td>Opzionale</td></tr>
+            <tr><td>Bottiglia di champagne in camera</td><td>Per soggiorno</td><td><input class="price" value="50,00 €"></td><td>Opzionale</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
