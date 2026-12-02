@@ -57,10 +57,15 @@ document.addEventListener('DOMContentLoaded', function() {
   function renderCheckout(r, fromDate, toDate, nights, guests) {
     var tax = guests * nights * 2;
     var roomBase = r.rate * nights;
+    var searchForm = searchBox.querySelector('.vstrb-search-form, form');
+    if (searchForm) searchForm.style.display = 'none';
+    resultsWrap.style.display = 'none';
+
     var co = document.getElementById('attom-static-checkout') || document.createElement('div');
     co.id = 'attom-static-checkout';
-    co.style.marginTop = '28px';
+    co.style.marginTop = '8px';
     co.innerHTML =
+      '<div style="margin-bottom:16px;"><button type="button" id="sim-back-rooms" class="vstrb-btn" style="background:#f3f4f6;color:#111;border:1px solid #d1d5db;padding:8px 16px;font-size:12px;">← Cambia camera o date</button></div>' +
       '<div class="vstrb-booking">' +
       '<div class="attom-checkout-grid">' +
         '<div class="attom-checkout-main">' +
@@ -95,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<div class="vstrb-row"><label>Nome *</label><input type="text" placeholder="Mario"></div>' +
             '<div class="vstrb-row"><label>Cognome *</label><input type="text" placeholder="Rossi"></div>' +
             '<div class="vstrb-row"><label>Email *</label><input type="email" placeholder="mario.rossi@email.it"></div>' +
+            '<div class="vstrb-row"><label>Data di nascita *</label><input type="date" value="1990-05-15"></div>' +
             '<div class="vstrb-row"><label>Paese *</label><select><option selected>Italia (IT)</option></select></div>' +
             '<div class="vstrb-row"><label>Telefono *</label><input type="tel" value="+39 "></div>' +
           '</div>' +
@@ -123,7 +129,13 @@ document.addEventListener('DOMContentLoaded', function() {
       '</div></div>';
 
     searchBox.appendChild(co);
-    co.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: searchBox.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+
+    document.getElementById('sim-back-rooms').addEventListener('click', function() {
+      co.remove();
+      if (searchForm) searchForm.style.display = '';
+      resultsWrap.style.display = '';
+    });
 
     function recalc() {
       var g = Math.min(2, Math.max(1, parseInt(document.getElementById('sim-guests').value || '2', 10)));
