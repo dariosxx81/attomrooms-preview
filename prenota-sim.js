@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var rooms = [
     { id: 1059, title: 'Camera Etna', rate: 90, img: './wp-content/uploads/2025/03/9-768x576.jpg', desc: 'Letto King size, bagno privato in camera, balcone personale e self check-in.' },
     { id: 1061, title: 'Camera Il Molo di Levante', rate: 100, img: './wp-content/uploads/2025/03/foto-principale-1-768x576.jpg', desc: 'Vista verso il porto, letto King size, bagno privato, balcone e colazione inclusa.' },
-    { id: 1060, title: 'Camera Scirocco', rate: 110, img: './wp-content/uploads/2025/03/13-768x576.jpg', desc: 'Suite vista mare con finiture siciliane, letto King size e balcone privato.' }
+    { id: 1060, title: 'Camera Scirocco', rate: 110, img: './wp-content/uploads/2025/03/13-800x600.jpg', desc: 'Suite vista mare con finiture siciliane, letto King size e balcone privato.' }
   ];
 
   var resultsWrap = searchBox.querySelector('.vstrb-search-results') || document.createElement('div');
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
     rooms.forEach(function(r, idx) {
       var tax = guests * nights * 2;
       var total = (r.rate * nights) + tax;
-      html += '<article class="vstrb-search-card">' +
+      html += '<article class="vstrb-search-card" data-attom-enhanced="1">' +
         '<div class="vstrb-search-card-media"><img class="vstrb-search-card-image" src="' + r.img + '" alt="' + r.title + '"></div>' +
         '<div class="vstrb-search-card-body">' +
           '<h3 class="vstrb-search-card-title"><a href="#">' + r.title + '</a></h3>' +
