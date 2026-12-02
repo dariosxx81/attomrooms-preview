@@ -989,22 +989,53 @@ var wpstg = {"nonce":"e196b309a1"};
 		}
 	</style>
 	<style id="attom-gh-pages-fix">
-header.page_header,
-header.page_header .header_inner,
-header.page_header .header_top_bottom_holder,
-header.page_header .header_bottom {
-  height: auto !important;
-  min-height: 0 !important;
-}
-header.page_header .header_top_bottom_holder {
-  max-height: 105px !important;
-  overflow: visible !important;
-}
-header.page_header .header_bottom {
-  height: 84px !important;
+html, body {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 header.page_header {
   position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+header.page_header .header_inner,
+header.page_header .header_top_bottom_holder {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+header.page_header .header_top_bottom_holder {
+  max-height: 105px !important;
+}
+header.page_header .header_bottom {
+  height: 84px !important;
+  min-height: 84px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+header.page_header .header_bottom .container_inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 84px !important;
+}
+header.page_header nav.main_menu,
+header.page_header nav.main_menu > ul,
+header.page_header nav.main_menu > ul > li,
+header.page_header nav.main_menu > ul > li > a {
+  height: 84px !important;
+  line-height: 84px !important;
+}
+header.page_header nav.main_menu > ul > li > a {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+header.page_header .header_inner_right {
+  height: 84px !important;
+  display: flex !important;
+  align-items: center !important;
 }
 .attom-sr7-static-hero {
   display: flex !important;
