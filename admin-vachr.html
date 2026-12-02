@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin WordPress — Configurazione Vachr (ATTOM ROOMS)</title>
+  <title>Admin WordPress — Calendari, Prezzi &amp; Extra Vachr (ATTOM ROOMS)</title>
   <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -12,24 +12,30 @@
     .topbar a { color:#CFAA51; text-decoration:none; font-weight:700; font-size:13px; }
     .wp-wrap { display:grid; grid-template-columns:230px 1fr; min-height:calc(100vh - 48px); }
     .wp-side { background:#1d2327; color:#c3c4c7; padding:20px 0; font-size:13px; }
-    .wp-side .item { padding:10px 20px; display:block; color:#c3c4c7; text-decoration:none; }
+    .wp-side .item { padding:10px 20px; display:block; color:#c3c4c7; }
     .wp-side .item.active { background:#2271b1; color:#fff; font-weight:700; }
-    .wp-main { padding:28px 32px; max-width:1100px; }
+    .wp-main { padding:28px 32px; max-width:1120px; }
     .card { background:#fff; border:1px solid #c3c4c7; border-radius:4px; padding:20px 24px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .card h2 { font-family:'Belleza',serif; font-size:22px; font-weight:400; color:#111; margin-bottom:14px; border-bottom:1px solid #eee; padding-bottom:8px; }
+    .card h2 { font-family:'Belleza',serif; font-size:22px; font-weight:400; color:#111; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:8px; }
     table { width:100%; border-collapse:collapse; font-size:14px; }
     th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #f0f0f1; }
     th { background:#f6f7f7; font-weight:700; }
     input.price { padding:5px 8px; border:1px solid #8c8f94; border-radius:3px; width:95px; font-weight:700; }
     .badge-ok { background:#ecfdf5; color:#065f46; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
     .badge-no { background:#fee2e2; color:#991b1b; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    .cal-admin { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:12px; }
+    .cal-cell { border:1px solid #dcdcde; border-radius:4px; padding:8px; text-align:center; font-size:12px; background:#fff; cursor:pointer; }
+    .cal-cell strong { display:block; font-size:14px; }
+    .cal-cell.occ { background:#fee2e2; border-color:#fca5a5; color:#991b1b; }
+    .cal-cell.high { background:#fef3c7; border-color:#f59e0b; color:#92400e; }
+    .cal-dow { font-weight:700; text-align:center; font-size:12px; color:#50575e; padding-bottom:4px; }
     @media (max-width:768px) { .wp-wrap { grid-template-columns:1fr; } .wp-side { display:none; } }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div><strong>ATTOM ROOMS</strong> — Guida Visiva Pannello Admin (Vachr)</div>
-    <a href="index.html">← Torna al Sito</a>
+    <div><strong>ATTOM ROOMS</strong> — Pannello Admin WordPress (Calendari, Tariffe &amp; Extra Vachr)</div>
+    <div><a href="index.html" style="margin-right:16px;">← Home Sito</a><a href="prenota.html">Vai al Prenota →</a></div>
   </div>
   <div class="wp-wrap">
     <aside class="wp-side">
@@ -37,7 +43,7 @@
       <span class="item">Bacheca</span>
       <span class="item">Articoli (Magazine)</span>
       <span class="item active">Vachr — Prenotazioni</span>
-      <span class="item">↳ Unità &amp; Calendari</span>
+      <span class="item">↳ Calendari &amp; Disponibilità</span>
       <span class="item">↳ Tariffe Stagionali</span>
       <span class="item">↳ Servizi Extra</span>
       <span class="item">↳ Sincronizzazione iCal</span>
@@ -45,8 +51,15 @@
     </aside>
     <main class="wp-main">
       <div class="card">
-        <h2>1. Tariffe Stagionali &amp; Disponibilità per Data (Vachr → Unità / Calendario)</h2>
-        <p style="font-size:14px; color:#555; margin-bottom:14px;">Per ogni camera puoi impostare prezzi diversi per intervallo di date oppure bloccare manualmente singole giornate.</p>
+        <h2>1. Calendario Disponibilità &amp; Prezzi Giornalieri — Camera Etna (Dicembre 2026)</h2>
+        <p style="font-size:14px; color:#555; margin-bottom:10px;">Clicca su un giorno in questa demo per simulare il blocco/sblocco manuale della camera (in verde/bianco: disponibile, in rosso: occupato/bloccato, in ambra: tariffa alta stagione).</p>
+        <div class="cal-admin" id="admin-cal">
+          <div class="cal-dow">Lun</div><div class="cal-dow">Mar</div><div class="cal-dow">Mer</div><div class="cal-dow">Gio</div><div class="cal-dow">Ven</div><div class="cal-dow">Sab</div><div class="cal-dow">Dom</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Tariffe Stagionali per Periodo (Vachr → Unità / Tariffe)</h2>
         <table>
           <thead><tr><th>Camera</th><th>Dal</th><th>Al</th><th>Prezzo / Notte</th><th>Stato</th></tr></thead>
           <tbody>
@@ -57,9 +70,9 @@
           </tbody>
         </table>
       </div>
+
       <div class="card">
-        <h2>2. Tassa di Soggiorno &amp; Servizi Extra (Vachr → Servizi)</h2>
-        <p style="font-size:14px; color:#555; margin-bottom:14px;">Modifica in qualsiasi momento nomi, importi, modalità di calcolo e obbligatorietà degli extra mostrati al checkout.</p>
+        <h2>3. Tassa di Soggiorno &amp; Servizi Extra (Vachr → Servizi)</h2>
         <table>
           <thead><tr><th>Servizio</th><th>Calcolo</th><th>Prezzo</th><th>Tipo</th></tr></thead>
           <tbody>
@@ -73,5 +86,27 @@
       </div>
     </main>
   </div>
+  <script>
+    (function() {
+      var cal = document.getElementById('admin-cal');
+      cal.insertAdjacentHTML('beforeend', '<div></div>');
+      for (var d = 1; d <= 31; d++) {
+        var cls = 'cal-cell';
+        var price = '90€';
+        if (d >= 2 && d <= 6) { price = '100€'; }
+        else if (d >= 7 && d <= 31) { cls += ' high'; price = '200€'; }
+        if (d === 9 || d === 18) { cls = 'cal-cell occ'; price = 'Occupato'; }
+        var el = document.createElement('div');
+        el.className = cls;
+        el.innerHTML = '<strong>' + d + '</strong><span>' + price + '</span>';
+        el.addEventListener('click', function() {
+          this.classList.toggle('occ');
+          var sp = this.querySelector('span');
+          sp.textContent = this.classList.contains('occ') ? 'Bloccata' : '90€';
+        });
+        cal.appendChild(el);
+      }
+    })();
+  </script>
 </body>
 </html>
