@@ -914,6 +914,30 @@ var wpstg = {"nonce":"e196b309a1"};
 			color: #111111 !important;
 		}
 
+		/* Contattaci (181): reduce initial hero photo height by more than half (655px -> 300px) */
+		body.page-id-181 .title_outer.with_image,
+		body.page-id-181 .title_outer.with_image .title,
+		body.page-id-181 .title_outer.with_image .image.responsive {
+			height: 300px !important;
+			max-height: 300px !important;
+			overflow: hidden !important;
+		}
+		body.page-id-181 .title_outer.with_image .image.responsive img {
+			width: 100% !important;
+			height: 300px !important;
+			object-fit: cover !important;
+			object-position: center center !important;
+		}
+		@media (max-width: 768px) {
+			body.page-id-181 .title_outer.with_image,
+			body.page-id-181 .title_outer.with_image .title,
+			body.page-id-181 .title_outer.with_image .image.responsive,
+			body.page-id-181 .title_outer.with_image .image.responsive img {
+				height: 200px !important;
+				max-height: 200px !important;
+			}
+		}
+
 		/* Compact Minimal Ospiti & Servizi Extra */
 		body .vstrb-booking .attom-checkout-card.attom-extras-compact {
 			padding: 18px 22px !important;
@@ -1099,8 +1123,8 @@ header.page_header .header_bottom {
     
     <div class="content ">
         <div class="content_inner  ">
-    			<div class="title_outer title_without_animation with_image"    data-height="655">
-		<div class="title title_size_large  position_center " style="height:655px;">
+    			<div class="title_outer title_without_animation with_image"    data-height="300">
+		<div class="title title_size_large  position_center " style="height:300px;">
 			<div class="image responsive"><img itemprop="image" src="./wp-content/uploads/2025/03/47.jpg" alt="&nbsp;" /> </div>
 											</div>
 			</div>
