@@ -1083,7 +1083,7 @@ header.page_header .header_bottom {
 <li id="nav-menu-item-213" class="menu-item menu-item-type-post_type menu-item-object-page  narrow"><a href="rooms.html" class=""><i class="menu_icon blank fa"></i><span>Camere<span class="underline_dash"></span></span><span class="plus"></span></a></li>
 <li id="nav-menu-item-220" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children active has_sub narrow"><a href="servizi.html" class=" current "><i class="menu_icon blank fa"></i><span>Servizi<span class="underline_dash"></span></span><span class="plus"></span></a>
 <div class="second"><div class="inner"><ul>
-	<li id="nav-menu-item-1140" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-catania-map" class=""><i class="menu_icon blank fa"></i><span>Cosa vedere a Catania</span><span class="plus"></span></a></li>
+	<li id="nav-menu-item-1140" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-catania-map-18" class=""><i class="menu_icon blank fa"></i><span>Cosa vedere a Catania</span><span class="plus"></span></a></li>
 	<li id="nav-menu-item-1141" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-cta-flights" class=""><i class="menu_icon blank fa"></i><span>Voli in arrivo</span><span class="plus"></span></a></li>
 </ul></div></div>
 </li>
@@ -1096,7 +1096,7 @@ header.page_header .header_bottom {
 <li id="mobile-menu-item-213" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="rooms.html" class=""><span>Camere</span></a><span class="mobile_arrow"><i class="fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span></li>
 <li id="mobile-menu-item-220" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children active has_sub"><a href="servizi.html" class=" current "><span>Servizi</span></a><span class="mobile_arrow"><i class="fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span>
 <ul class="sub_menu">
-	<li id="mobile-menu-item-1140" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-catania-map" class=""><span>Cosa vedere a Catania</span></a><span class="mobile_arrow"><i class="fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span></li>
+	<li id="mobile-menu-item-1140" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-catania-map-18" class=""><span>Cosa vedere a Catania</span></a><span class="mobile_arrow"><i class="fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span></li>
 	<li id="mobile-menu-item-1141" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home "><a href="https://dariosxx81.github.io/attomrooms-preview/#attom-cta-flights" class=""><span>Voli in arrivo</span></a><span class="mobile_arrow"><i class="fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span></li>
 </ul>
 </li>
@@ -4654,6 +4654,37 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		var sr = document.querySelector('.vstrb-search-results');
 		if (sr) {
 			new MutationObserver(enhanceSearchCards).observe(sr, { childList: true, subtree: true });
+		}
+
+		// 6. Smooth scroll & Bridge anchor bypass for #attom-* menu links
+		function scrollToAttomAnchor(hash) {
+			if (!hash || hash.indexOf('#attom-') !== 0) return false;
+			var target = document.querySelector(hash);
+			if (!target && hash === '#attom-catania-map') {
+				target = document.querySelector('#attom-catania-map-18');
+			}
+			if (!target) return false;
+			var top = target.getBoundingClientRect().top + window.scrollY - 120;
+			window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+			return true;
+		}
+		document.addEventListener('click', function(e) {
+			var a = e.target && e.target.closest ? e.target.closest('a[href*="#attom-"]') : null;
+			if (!a) return;
+			var href = a.getAttribute('href') || '';
+			var hashIdx = href.indexOf('#');
+			if (hashIdx === -1) return;
+			var hash = href.slice(hashIdx);
+			if (scrollToAttomAnchor(hash)) {
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				if (history.replaceState) history.replaceState(null, '', hash);
+			} else {
+				e.stopImmediatePropagation();
+			}
+		}, true);
+		if (window.location.hash && window.location.hash.indexOf('#attom-') === 0) {
+			setTimeout(function() { scrollToAttomAnchor(window.location.hash); }, 250);
 		}
 	})();
 	</script>
