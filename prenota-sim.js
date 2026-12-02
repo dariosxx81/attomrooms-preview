@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
     co.innerHTML =
       '<button type="button" id="sim-back-rooms" class="vstrb-btn vstrb-search-back">Torna ai risultati</button>' +
       '<p class="vstrb-search-summary"><strong>' + r.title + '</strong> \u00b7 ' + fromDate + ' \u2192 ' + toDate + ' \u00b7 ' + nights + ' notti</p>' +
-      '<div class="vstrb vstrb-booking vstrb-booking-layout-stacked vstrb-design-modern vstrb-booking-from-search">' +
+      '<div class="vstrb vstrb-booking vstrb-booking-layout-stacked vstrb-design-modern vstrb-booking-from-search" data-attom-checkout-ready="1">' +
         '<div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 20px; opacity: 0.8;">' +
           '<a href="https://vachr.cz/short-term-rental-booking-plugin-wordpress/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=booking_form" target="_blank" rel="noopener">Vachr Short-Term Rental Reservations</a>' +
         '</div>' +
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 '<div class="vstrb-price-service-lines" id="sim-svc-lines">' +
                   '<div class="vstrb-price-line vstrb-price-service-line">' +
                     '<span>Tassa di soggiorno (Comune di Catania) <small class="vstrb-price-service-calc">(' + (guests * nights) + ' x 2.00 EUR)</small></span>' +
-                    '<span>' + tax.toFixed(2) + ' EUR</span>' +
+                    '<span style="white-space:nowrap;">' + tax.toFixed(2) + ' EUR</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="vstrb-price-line vstrb-price-final-line"><span>Totale finale</span><span class="vstrb-price-final" id="sim-grand">' + initialTotal.toFixed(2) + ' EUR</span></div>' +
@@ -342,14 +342,14 @@ document.addEventListener('DOMContentLoaded', function() {
       var ext = 0;
       var lines = '<div class="vstrb-price-line vstrb-price-service-line">' +
         '<span>Tassa di soggiorno (Comune di Catania) <small class="vstrb-price-service-calc">(' + (g * nights) + ' x 2.00 EUR)</small></span>' +
-        '<span>' + t.toFixed(2) + ' EUR</span></div>';
+        '<span style="white-space:nowrap;">' + t.toFixed(2) + ' EUR</span></div>';
 
       co.querySelectorAll('.sim-ext:checked').forEach(function(cb) {
         var p = parseFloat(cb.getAttribute('data-p') || '0');
         var lbl = cb.getAttribute('data-label') || 'Servizio extra';
         ext += p;
         lines += '<div class="vstrb-price-line vstrb-price-service-line">' +
-          '<span>' + lbl + '</span><span>' + p.toFixed(2) + ' EUR</span></div>';
+          '<span>' + lbl + '</span><span style="white-space:nowrap;">' + p.toFixed(2) + ' EUR</span></div>';
       });
 
       var svcTotal = t + ext;
