@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATTOM ROOMS — Anteprima Completa Sito &amp; Booking</title>
+  <title>ATTOM ROOMS — Anteprima Statica Completa Multipagina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Lato',sans-serif; background:#e8ebf0; color:var(--text); font-size:17px; line-height:1.6; }
     .toolbar {
-      position:sticky; top:0; z-index:999; background:#111; color:#fff; padding:12px 24px;
+      position:sticky; top:0; z-index:999; background:#111; color:#fff; padding:10px 24px;
       display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
       border-bottom:1px solid rgba(207,170,81,0.35);
     }
@@ -20,70 +20,65 @@
     .toolbar-group { display:flex; gap:8px; flex-wrap:wrap; }
     .tb-btn {
       background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.2);
-      padding:7px 14px; border-radius:999px; font-size:12px; cursor:pointer; transition:all .2s;
+      padding:6px 14px; border-radius:999px; font-size:12px; cursor:pointer; transition:all .2s;
     }
     .tb-btn.active, .tb-btn:hover { background:var(--gold); color:#111; border-color:var(--gold); font-weight:700; }
-    .stage { max-width:1280px; margin:24px auto; background:#fff; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,0.12); overflow:hidden; transition:max-width .35s ease; }
+    .stage { max-width:1280px; margin:20px auto; background:#fff; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,0.12); overflow:hidden; transition:max-width .35s ease; }
     .stage.mobile { max-width:390px; border:8px solid #1a1a1a; border-radius:28px; }
     .hidden { display:none !important; }
 
-    /* Header */
+    /* Header & Footer */
     .topbar { background:#111; color:rgba(255,255,255,0.82); font-size:12px; padding:8px 32px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(207,170,81,0.25); }
     .topbar .gold { color:var(--gold); }
     header.site-header { background:rgba(255,255,255,0.96); padding:14px 32px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(17,17,17,0.08); }
-    .logo { font-family:'Belleza',serif; font-size:20px; letter-spacing:2px; color:#111; text-decoration:none; }
+    .logo { font-family:'Belleza',serif; font-size:20px; letter-spacing:2px; color:#111; text-decoration:none; cursor:pointer; }
     .logo small { display:block; font-family:'Lato',sans-serif; font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
-    nav.nav { display:flex; gap:22px; align-items:center; }
-    nav.nav a { text-decoration:none; color:#222; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; }
-    nav.nav a:hover { color:var(--gold); }
+    nav.nav { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+    nav.nav a { text-decoration:none; color:#222; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; cursor:pointer; padding-bottom:4px; border-bottom:2px solid transparent; }
+    nav.nav a.active, nav.nav a:hover { color:var(--gold); border-bottom-color:var(--gold); }
     .btn-gold {
       display:inline-flex; align-items:center; justify-content:center; background:var(--gold); color:#fff;
-      border:1.5px solid var(--gold); padding:12px 26px; font-size:12px; font-weight:700; letter-spacing:1.8px;
+      border:1.5px solid var(--gold); padding:11px 24px; font-size:12px; font-weight:700; letter-spacing:1.8px;
       text-transform:uppercase; border-radius:2px; text-decoration:none; cursor:pointer; transition:all .25s; line-height:1.2;
     }
-    .btn-gold:hover { background:var(--dark); border-color:var(--dark); color:#fff; transform:translateY(-1px); }
+    .btn-gold:hover { background:var(--dark); border-color:var(--dark); color:#fff; }
+
+    /* Page Banner */
+    .page-banner { background:var(--soft); padding:44px 32px; text-align:center; border-bottom:1px solid rgba(17,17,17,0.06); }
+    .page-banner h1 { font-family:'Belleza',serif; font-size:34px; font-weight:400; color:#111; letter-spacing:1.5px; }
 
     /* Hero */
-    .hero-slider { position:relative; height:420px; background:linear-gradient(135deg,#2d3436,#4b5563); display:grid; place-items:center; text-align:center; color:#fff; }
+    .hero-slider { position:relative; height:400px; background:linear-gradient(135deg,#2d3436,#4b5563); display:grid; place-items:center; text-align:center; color:#fff; }
     .hero-slider::after { content:""; position:absolute; inset:0; background:rgba(17,17,17,0.36); }
     .hero-content { position:relative; z-index:2; padding:20px; }
     .hero-content h2 { font-family:'Belleza',serif; font-size:40px; font-weight:400; letter-spacing:2px; margin-bottom:8px; }
     .hero-content p { font-size:14px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold); }
-
     .booking-bar {
       max-width:1060px; margin:-44px auto 0; position:relative; z-index:10; background:#fff;
       border-top:3px solid var(--gold); border-radius:4px; padding:20px 24px;
       box-shadow:0 18px 44px rgba(0,0,0,0.12); display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:14px; align-items:end;
     }
     .field label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#666; margin-bottom:6px; }
-    .field input, .field select { width:100%; padding:10px 12px; border:1px solid #d5dbe3; border-radius:3px; font-family:'Lato',sans-serif; font-size:15px; }
+    .field input, .field select, .field textarea { width:100%; padding:10px 12px; border:1px solid #d5dbe3; border-radius:3px; font-family:'Lato',sans-serif; font-size:15px; }
 
-    /* Sections */
-    .sec { padding:56px 32px; max-width:1140px; margin:0 auto; }
-    .sec-alt { background:var(--soft); padding:56px 32px; }
+    .sec { padding:52px 32px; max-width:1140px; margin:0 auto; }
+    .sec-alt { background:var(--soft); padding:52px 32px; }
     .sec-inner { max-width:1140px; margin:0 auto; }
-    .sec-title { font-family:'Belleza',serif; font-size:30px; font-weight:400; color:#000; text-align:center; letter-spacing:1.5px; margin-bottom:32px; }
-    .intro-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; }
-    .intro-grid h1 { font-family:'Belleza',serif; font-size:28px; font-weight:400; color:#000; letter-spacing:1.5px; margin-bottom:14px; line-height:1.3; }
+    .sec-title { font-family:'Belleza',serif; font-size:28px; font-weight:400; color:#000; text-align:center; letter-spacing:1.5px; margin-bottom:28px; }
     .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
     .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
-    .card { background:#fff; border:1px solid rgba(17,17,17,0.08); border-radius:6px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.06); display:flex; flex-direction:column; transition:transform .3s; }
-    .card:hover { transform:translateY(-4px); }
-    .card-img { height:190px; background:#dfe4ea; display:grid; place-items:center; color:#555; font-size:13px; font-weight:700; }
-    .card-body { padding:22px; display:flex; flex-direction:column; flex:1; }
+    .card { background:#fff; border:1px solid rgba(17,17,17,0.08); border-radius:6px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.06); display:flex; flex-direction:column; }
+    .card-img { height:180px; background:#dfe4ea; display:grid; place-items:center; color:#555; font-size:13px; font-weight:700; }
+    .card-body { padding:20px; display:flex; flex-direction:column; flex:1; }
     .card-body h3 { font-family:'Belleza',serif; font-size:20px; color:#111; margin-bottom:8px; font-weight:400; }
-    .review-card { background:#fff; border:1px solid rgba(17,17,17,0.08); border-top:3px solid var(--gold); border-radius:6px; padding:26px; box-shadow:0 12px 32px rgba(0,0,0,0.06); }
-    .review-card p { font-style:italic; font-size:15px; margin-bottom:12px; }
-    .review-card strong { font-family:'Belleza',serif; font-size:17px; color:#111; font-weight:400; }
-
-    /* FAQ Accordion */
+    .review-card { background:#fff; border:1px solid rgba(17,17,17,0.08); border-top:3px solid var(--gold); border-radius:6px; padding:24px; box-shadow:0 12px 32px rgba(0,0,0,0.06); }
     .faq-item { background:#fff; border:1px solid rgba(17,17,17,0.08); border-radius:6px; margin-bottom:12px; box-shadow:0 6px 20px rgba(0,0,0,0.04); overflow:hidden; }
-    .faq-q { padding:18px 24px; font-family:'Belleza',serif; font-size:18px; color:#111; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-q { padding:18px 24px; font-family:'Belleza',serif; font-size:18px; color:#111; cursor:pointer; display:flex; justify-content:space-between; }
     .faq-item.open .faq-q { background:var(--warm); border-left:3px solid var(--gold); }
     .faq-a { padding:0 24px 18px; background:var(--warm); font-size:15px; display:none; }
     .faq-item.open .faq-a { display:block; }
 
-    /* Pills & Checkout */
+    /* Checkout */
     .pills { display:flex; gap:8px; margin:10px 0 14px; flex-wrap:wrap; }
     .pill-gold { background:var(--warm); border:1px solid rgba(207,170,81,0.45); color:#8c6d23; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
     .pill-gray { background:var(--soft); border:1px solid rgba(17,17,17,0.1); color:#111; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
@@ -95,17 +90,19 @@
     .cal-day.sel { background:var(--gold); color:#fff; font-weight:700; border-color:var(--gold); }
     .cal-day.occ { background:#fee2e2; color:#991b1b; }
     .form-2col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .success-banner { background:#ecfdf5; border:1px solid #10b981; color:#065f46; padding:16px 20px; border-radius:6px; margin-top:14px; font-weight:700; font-size:15px; }
+    .success-banner { background:#ecfdf5; border:1px solid #10b981; color:#065f46; padding:14px 18px; border-radius:6px; margin-top:12px; font-weight:700; font-size:15px; }
 
     /* Footer */
     footer.site-footer { background:#111; color:rgba(255,255,255,0.8); padding:48px 32px 24px; }
     .footer-grid { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:32px; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.12); }
     .footer-grid h5 { font-family:'Belleza',serif; color:#fff; font-size:16px; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:12px; font-weight:400; }
     .footer-grid ul { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; }
+    .footer-grid a { color:rgba(255,255,255,0.75); text-decoration:none; cursor:pointer; }
+    .footer-grid a:hover { color:var(--gold); }
     .footer-bottom { max-width:1140px; margin:20px auto 0; font-size:12px; color:rgba(255,255,255,0.55); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 
-    /* WP Admin Visual Mockup */
-    .wp-admin { display:grid; grid-template-columns:220px 1fr; min-height:620px; background:#f0f0f1; }
+    /* WP Admin */
+    .wp-admin { display:grid; grid-template-columns:220px 1fr; min-height:600px; background:#f0f0f1; }
     .wp-sidebar { background:#1d2327; color:#f0f0f1; padding:18px 0; font-size:13px; }
     .wp-sidebar .wp-item { padding:10px 18px; display:block; color:#c3c4c7; text-decoration:none; }
     .wp-sidebar .wp-item.active { background:#2271b1; color:#fff; font-weight:700; }
@@ -118,7 +115,7 @@
     .wp-input { padding:5px 8px; border:1px solid #8c8f94; border-radius:3px; width:90px; }
 
     .stage.mobile .topbar, .stage.mobile nav.nav { display:none; }
-    .stage.mobile .booking-bar, .stage.mobile .intro-grid, .stage.mobile .grid-3, .stage.mobile .grid-2, .stage.mobile .checkout-grid, .stage.mobile .footer-grid, .stage.mobile .form-2col, .stage.mobile .wp-admin { grid-template-columns:1fr; }
+    .stage.mobile .booking-bar, .stage.mobile .grid-3, .stage.mobile .grid-2, .stage.mobile .checkout-grid, .stage.mobile .footer-grid, .stage.mobile .form-2col, .stage.mobile .wp-admin { grid-template-columns:1fr; }
     .stage.mobile .booking-bar { margin:-24px 16px 0; }
     .stage.mobile .sec, .stage.mobile .sec-alt { padding:32px 16px; }
   </style>
@@ -126,140 +123,141 @@
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-brand">ATTOM ROOMS — Anteprima Completa</div>
+    <div class="toolbar-brand">ATTOM ROOMS — Anteprima Multipagina</div>
     <div class="toolbar-group">
-      <button class="tb-btn active" onclick="showTab('site', this)">1. Home + Prenota &amp; Checkout</button>
-      <button class="tb-btn" onclick="showTab('admin', this)">2. Admin WordPress (Vachr)</button>
+      <button class="tb-btn active" onclick="goPage('home')">Home</button>
+      <button class="tb-btn" onclick="goPage('about')">Chi siamo</button>
+      <button class="tb-btn" onclick="goPage('rooms')">Camere</button>
+      <button class="tb-btn" onclick="goPage('servizi')">Servizi</button>
+      <button class="tb-btn" onclick="goPage('magazine')">Magazine</button>
+      <button class="tb-btn" onclick="goPage('contattaci')">Contattaci</button>
+      <button class="tb-btn" onclick="goPage('prenota')">Prenota</button>
+      <button class="tb-btn" onclick="goPage('admin')">Admin Vachr</button>
     </div>
     <div class="toolbar-group">
-      <button class="tb-btn active" onclick="setViewport('desktop', this)">Desktop (1280px)</button>
-      <button class="tb-btn" onclick="setViewport('mobile', this)">Mobile (390px)</button>
+      <button class="tb-btn active" onclick="setViewport('desktop', this)">Desktop</button>
+      <button class="tb-btn" onclick="setViewport('mobile', this)">Mobile</button>
     </div>
   </div>
 
   <div class="stage" id="stage">
-    <div id="tab-site">
+    <div id="site-shell">
       <div class="topbar">
         <div>📍 Via Antonino di San Giuliano 54, 95131 Catania &nbsp;|&nbsp; 📞 +39 393 454 7809</div>
         <div class="gold">CIN: IT087015B4IJSM5NE5 · CIR: 19087015C153992</div>
       </div>
-
       <header class="site-header">
-        <a href="#" class="logo">ATTOM ROOMS <small>B&amp;B Catania</small></a>
+        <a onclick="goPage('home')" class="logo">ATTOM ROOMS <small>B&amp;B Catania</small></a>
         <nav class="nav">
-          <a href="#">Home</a><a href="#intro">Chi siamo</a><a href="#camere-home">Camere</a>
-          <a href="#servizi">Servizi ▾</a><a href="#magazine">Magazine</a><a href="#faq">FAQ</a>
+          <a onclick="goPage('home')" data-p="home" class="active">Home</a>
+          <a onclick="goPage('about')" data-p="about">Chi siamo</a>
+          <a onclick="goPage('rooms')" data-p="rooms">Camere</a>
+          <a onclick="goPage('servizi')" data-p="servizi">Servizi</a>
+          <a onclick="goPage('magazine')" data-p="magazine">Magazine</a>
+          <a onclick="goPage('contattaci')" data-p="contattaci">Contattaci</a>
         </nav>
-        <a href="#prenota" class="btn-gold">Prenota</a>
+        <a onclick="goPage('prenota')" class="btn-gold">Prenota</a>
       </header>
 
-      <!-- HERO SLIDER -->
-      <section class="hero-slider">
-        <div class="hero-content">
-          <h2>ATTOM ROOMS</h2>
-          <p>Ospitalità di Charme nel Cuore di Catania</p>
+      <!-- PAGE: HOME -->
+      <div class="page-view" id="page-home">
+        <section class="hero-slider"><div class="hero-content"><h2>ATTOM ROOMS</h2><p>Ospitalità di Charme nel Cuore di Catania</p></div></section>
+        <div class="booking-bar">
+          <div class="field"><label>Check-in</label><input type="date" value="2026-12-10"></div>
+          <div class="field"><label>Check-out</label><input type="date" value="2026-12-12"></div>
+          <div class="field"><label>Ospiti (Max 2)</label><select><option>2 Adulti (18+)</option><option>1 Adulto (18+)</option></select></div>
+          <button class="btn-gold" onclick="goPage('prenota')">Verifica Disponibilità</button>
         </div>
-      </section>
-
-      <!-- HERO BOOKING BAR -->
-      <div class="booking-bar">
-        <div class="field"><label>Check-in</label><input type="date" value="2026-12-10"></div>
-        <div class="field"><label>Check-out</label><input type="date" value="2026-12-12"></div>
-        <div class="field"><label>Ospiti (Max 2)</label><select><option>2 Adulti (18+)</option><option>1 Adulto (18+)</option></select></div>
-        <button class="btn-gold" onclick="document.getElementById('prenota').scrollIntoView({behavior:'smooth'})">Verifica Disponibilità</button>
+        <section class="sec">
+          <h1 style="font-family:'Belleza',serif; font-size:28px; font-weight:400; color:#000; margin-bottom:12px;">B&amp;B a Catania Centro – ATTOM ROOMS</h1>
+          <p>Scopri la tua oasi di comfort e stile in Via Antonino di San Giuliano 54, nel cuore di Catania, tra vista mare e sull'Etna.</p>
+          <div style="margin-top:18px;"><a onclick="goPage('about')" class="btn-gold">Scopri di più</a></div>
+        </section>
+        <section class="sec-alt">
+          <div class="sec-inner">
+            <h2 class="sec-title">SCEGLI LA TUA CAMERA A CATANIA</h2>
+            <div class="grid-3">
+              <div class="card"><div class="card-img">Camera Etna</div><div class="card-body"><h3>Camera "Etna"</h3><a onclick="goPage('rooms')" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
+              <div class="card"><div class="card-img">Il Molo di Levante</div><div class="card-body"><h3>Camera "Il molo di levante"</h3><a onclick="goPage('rooms')" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
+              <div class="card"><div class="card-img">Camera Scirocco</div><div class="card-body"><h3>Camera "Scirocco"</h3><a onclick="goPage('rooms')" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec-title">LE NOSTRE RECENSIONI &amp; FAQ</h2>
+          <div class="grid-3" style="margin-bottom:28px;">
+            <div class="review-card"><p>"Posizione perfetta nel centro di Catania, self check-in comodissimo."</p><strong>Marco L. ★★★★★</strong></div>
+            <div class="review-card"><p>"Vista splendida sull'Etna e attenzione ai dettagli."</p><strong>Giulia R. ★★★★★</strong></div>
+            <div class="review-card"><p>"A due passi da Piazza Duomo e Teatro Massimo."</p><strong>Andrea P. ★★★★★</strong></div>
+          </div>
+          <div class="faq-item open" onclick="this.classList.toggle('open')"><div class="faq-q">Come funziona il Check-in Online? <span>+</span></div><div class="faq-a">Ricevi il link dedicato dopo la prenotazione per inviare i documenti.</div></div>
+          <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Qual è il soggiorno minimo? <span>+</span></div><div class="faq-a">Minimo 2 notti, massimo 2 adulti (18+) per camera.</div></div>
+        </section>
       </div>
 
-      <!-- INTRO H1 -->
-      <section class="sec" id="intro">
-        <div class="intro-grid">
-          <div>
-            <h1>B&amp;B a Catania Centro – ATTOM ROOMS</h1>
-            <p>Scopri la tua oasi di comfort e stile in una posizione strategica nel cuore pulsante di Catania, in Via Antonino di San Giuliano 54. Da qui potrai facilmente raggiungere i luoghi più iconici della città, tra vista mare e sull'Etna.</p>
-            <div style="margin-top:20px;"><a href="#camere-home" class="btn-gold">Scopri di più</a></div>
-          </div>
-          <div class="card-img" style="height:260px; border-radius:6px;">Video / Foto Struttura</div>
-        </div>
-      </section>
+      <!-- PAGE: CHI SIAMO -->
+      <div class="page-view hidden" id="page-about">
+        <div class="page-banner"><h1>Chi Siamo</h1></div>
+        <section class="sec">
+          <p><strong>ATTOM ROOMS</strong> nasce nel cuore storico di Catania, in Via Antonino di San Giuliano 54, per offrire un soggiorno elegante, silenzioso e tecnologicamente smart grazie al self check-in e ai servizi su misura.</p>
+        </section>
+      </div>
 
-      <!-- CAMERE HOME -->
-      <section class="sec-alt" id="camere-home">
-        <div class="sec-inner">
-          <h2 class="sec-title">SCEGLI LA TUA CAMERA A CATANIA</h2>
+      <!-- PAGE: CAMERE -->
+      <div class="page-view hidden" id="page-rooms">
+        <div class="page-banner"><h1>Le Nostre Camere</h1></div>
+        <section class="sec">
           <div class="grid-3">
-            <div class="card"><div class="card-img">Camera Etna</div><div class="card-body"><h3>Camera "Etna"</h3><a href="#prenota" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
-            <div class="card"><div class="card-img">Il Molo di Levante</div><div class="card-body"><h3>Camera "Il molo di levante"</h3><a href="#prenota" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
-            <div class="card"><div class="card-img">Camera Scirocco</div><div class="card-body"><h3>Camera "Scirocco"</h3><a href="#prenota" class="btn-gold" style="margin-top:auto;">Dettagli</a></div></div>
+            <div class="card"><div class="card-img">Camera Etna</div><div class="card-body"><h3>Camera Etna</h3><p>Letto King size, bagno privato, balcone vista Etna. Da 90€/notte.</p><button class="btn-gold" style="margin-top:14px;" onclick="goPage('prenota')">Prenota</button></div></div>
+            <div class="card"><div class="card-img">Il Molo di Levante</div><div class="card-body"><h3>Il Molo di Levante</h3><p>Vista porto, bagno privato, balcone, colazione inclusa. Da 100€/notte.</p><button class="btn-gold" style="margin-top:14px;" onclick="goPage('prenota')">Prenota</button></div></div>
+            <div class="card"><div class="card-img">Camera Scirocco</div><div class="card-body"><h3>Camera Scirocco</h3><p>Suite vista mare con finiture siciliane e balcone. Da 110€/notte.</p><button class="btn-gold" style="margin-top:14px;" onclick="goPage('prenota')">Prenota</button></div></div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- SERVIZI: MAPPA + VOLI -->
-      <section class="sec" id="servizi">
-        <h2 class="sec-title">COSA VEDERE A CATANIA &amp; VOLI IN ARRIVO</h2>
-        <div class="grid-2">
-          <div class="box"><h4>Mappa Interattiva 18 POI</h4><p style="font-size:15px;">Piazza Duomo, Teatro Massimo Bellini, Via Etnea, Castello Ursino e altri 14 punti d'interesse selezionabili.</p></div>
-          <div class="box"><h4>Voli in Arrivo — Fontanarossa (CTA)</h4><p style="font-size:15px;">Widget dedicato con collegamenti aeroporto e opzione Transfer diretto al checkout.</p></div>
-        </div>
-      </section>
+      <!-- PAGE: SERVIZI -->
+      <div class="page-view hidden" id="page-servizi">
+        <div class="page-banner"><h1>Servizi, Mappa 18 POI &amp; Voli</h1></div>
+        <section class="sec">
+          <div class="grid-2">
+            <div class="box"><h4>Cosa vedere a Catania (Mappa 18 POI)</h4><p>Mappa interattiva Leaflet con Piazza Duomo, Teatro Massimo, Via Etnea e Castello Ursino.</p></div>
+            <div class="box"><h4>Voli in arrivo — Fontanarossa (CTA)</h4><p>Monitoraggio arrivi aeroporto + servizio Transfer privato prenotabile al checkout.</p></div>
+          </div>
+        </section>
+      </div>
 
-      <!-- RECENSIONI -->
-      <section class="sec-alt">
-        <div class="sec-inner">
-          <h2 class="sec-title">LE NOSTRE RECENSIONI</h2>
+      <!-- PAGE: MAGAZINE -->
+      <div class="page-view hidden" id="page-magazine">
+        <div class="page-banner"><h1>Magazine — Guide di Catania</h1></div>
+        <section class="sec">
           <div class="grid-3">
-            <div class="review-card"><p>"Posizione perfetta nel centro di Catania, camera pulitissima e self check-in comodissimo."</p><strong>Marco L. ★★★★★</strong></div>
-            <div class="review-card"><p>"Vista splendida e attenzione ai dettagli. Torneremo sicuramente per il prossimo soggiorno."</p><strong>Giulia R. ★★★★★</strong></div>
-            <div class="review-card"><p>"Accoglienza impeccabile, a due passi da Piazza Duomo e dal Teatro Massimo."</p><strong>Andrea P. ★★★★★</strong></div>
+            <div class="card"><div class="card-img">Articolo 1</div><div class="card-body"><h3>Cosa vedere a Catania in 2 giorni</h3><p>Itinerario a piedi dal B&amp;B tra barocco e mercati storici.</p></div></div>
+            <div class="card"><div class="card-img">Articolo 2</div><div class="card-body"><h3>Come arrivare dall'Aeroporto CTA</h3><p>Alibus, taxi e transfer privato diretto.</p></div></div>
+            <div class="card"><div class="card-img">Articolo 3</div><div class="card-body"><h3>Escursioni sull'Etna</h3><p>Consigli pratici per visitare il vulcano tutto l'anno.</p></div></div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- MAGAZINE & FAQ -->
-      <section class="sec" id="magazine">
-        <h2 class="sec-title">MAGAZINE &amp; DOMANDE FREQUENTI</h2>
-        <div id="faq">
-          <div class="faq-item open" onclick="this.classList.toggle('open')">
-            <div class="faq-q">Come funziona il Check-in Online? <span>+</span></div>
-            <div class="faq-a">Dopo la prenotazione riceverai il link alla pagina Check-in Online per inviare i documenti e ricevere i codici di accesso.</div>
+      <!-- PAGE: CONTATTACI -->
+      <div class="page-view hidden" id="page-contattaci">
+        <div class="page-banner"><h1>Contattaci</h1></div>
+        <section class="sec">
+          <div class="grid-2">
+            <div class="box"><h4>Recapiti Diretti</h4><p>Via Antonino di San Giuliano 54, 95131 Catania<br>Tel: +39 393 454 7809<br>Email: attomrooms@gmail.com</p></div>
+            <div class="box"><h4>Scrivici</h4><div class="field"><label>Nome</label><input type="text"></div><div class="field" style="margin-top:10px;"><label>Messaggio</label><textarea rows="3"></textarea></div><button class="btn-gold" style="margin-top:12px;">Invia</button></div>
           </div>
-          <div class="faq-item" onclick="this.classList.toggle('open')">
-            <div class="faq-q">Qual è il soggiorno minimo e il numero massimo di ospiti? <span>+</span></div>
-            <div class="faq-a">Il soggiorno minimo è di 2 notti. Ogni camera ospita fino a 2 adulti (18+).</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- FOCUS PRENOTA + CHECKOUT -->
-      <section class="sec-alt" id="prenota">
-        <div class="sec-inner">
-          <h2 class="sec-title">PRENOTA — SELEZIONA CAMERA &amp; CHECKOUT</h2>
+      <!-- PAGE: PRENOTA & CHECKOUT -->
+      <div class="page-view hidden" id="page-prenota">
+        <div class="page-banner"><h1>Prenota il Tuo Soggiorno</h1></div>
+        <section class="sec">
           <div class="grid-3" style="margin-bottom:36px;">
-            <div class="card">
-              <div class="card-img">Camera Etna</div>
-              <div class="card-body">
-                <h3>Camera Etna</h3>
-                <div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">90€ / notte</span></div>
-                <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>188 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Etna', 90)">Seleziona</button></div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-img">Il Molo di Levante</div>
-              <div class="card-body">
-                <h3>Camera Il Molo di Levante</h3>
-                <div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">100€ / notte</span></div>
-                <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>208 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Il Molo di Levante', 100)">Seleziona</button></div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-img">Camera Scirocco</div>
-              <div class="card-body">
-                <h3>Camera Scirocco</h3>
-                <div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">110€ / notte</span></div>
-                <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>228 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Scirocco', 110)">Seleziona</button></div>
-              </div>
-            </div>
+            <div class="card"><div class="card-img">Camera Etna</div><div class="card-body"><h3>Camera Etna</h3><div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">90€ / notte</span></div><div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>188 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Etna', 90)">Seleziona</button></div></div></div>
+            <div class="card"><div class="card-img">Il Molo di Levante</div><div class="card-body"><h3>Camera Il Molo di Levante</h3><div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">100€ / notte</span></div><div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>208 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Il Molo di Levante', 100)">Seleziona</button></div></div></div>
+            <div class="card"><div class="card-img">Camera Scirocco</div><div class="card-body"><h3>Camera Scirocco</h3><div class="pills"><span class="pill-gold">2 notti</span><span class="pill-gray">110€ / notte</span></div><div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;"><strong>228 EUR</strong><button class="btn-gold" onclick="selectRoom('Camera Scirocco', 110)">Seleziona</button></div></div></div>
           </div>
-
           <div class="checkout-grid" id="checkout">
             <div>
               <div class="box">
@@ -267,8 +265,7 @@
                 <div class="cal-grid">
                   <div class="cal-day">7<br><small>90€</small></div><div class="cal-day">8<br><small>90€</small></div>
                   <div class="cal-day occ">9<br><small>Occ.</small></div><div class="cal-day sel">10<br><small>90€</small></div>
-                  <div class="cal-day sel">11<br><small>90€</small></div><div class="cal-day">12<br><small>90€</small></div>
-                  <div class="cal-day">13<br><small>90€</small></div>
+                  <div class="cal-day sel">11<br><small>90€</small></div><div class="cal-day">12<br><small>90€</small></div><div class="cal-day">13<br><small>90€</small></div>
                 </div>
               </div>
               <div class="box">
@@ -277,10 +274,10 @@
                 <small style="display:block; color:#666; font-size:12px; margin:4px 0 12px;">Inserisci il numero di ospiti</small>
                 <div style="font-size:14px; display:flex; flex-direction:column; gap:6px;">
                   <label><input type="checkbox" checked disabled> Tassa di soggiorno (2.00 EUR / persona / notte)</label>
-                  <label><input type="checkbox" class="co-extra" data-price="40" onchange="updateTotal()"> Transfer Aeroporto Catania Fontanarossa (40.00 EUR)</label>
+                  <label><input type="checkbox" class="co-extra" data-price="40" onchange="updateTotal()"> Transfer Aeroporto CTA (40.00 EUR)</label>
                   <label><input type="checkbox" class="co-extra" data-price="10" onchange="updateTotal()"> Rosa in camera (10.00 EUR)</label>
-                  <label><input type="checkbox" class="co-extra" data-price="30" onchange="updateTotal()"> Mazzo di fiori in camera (30.00 EUR)</label>
-                  <label><input type="checkbox" class="co-extra" data-price="50" onchange="updateTotal()"> Bottiglia di champagne in camera (50.00 EUR)</label>
+                  <label><input type="checkbox" class="co-extra" data-price="30" onchange="updateTotal()"> Mazzo di fiori (30.00 EUR)</label>
+                  <label><input type="checkbox" class="co-extra" data-price="50" onchange="updateTotal()"> Bottiglia di champagne (50.00 EUR)</label>
                 </div>
               </div>
               <div class="box">
@@ -288,7 +285,7 @@
                 <div class="form-2col">
                   <div class="field"><label>Nome *</label><input type="text" placeholder="Mario"></div>
                   <div class="field"><label>Cognome *</label><input type="text" placeholder="Rossi"></div>
-                  <div class="field"><label>Email *</label><input type="email" placeholder="mario.rossi@email.it"></div>
+                  <div class="field"><label>Email *</label><input type="email" placeholder="mario@email.it"></div>
                   <div class="field"><label>Telefono *</label><input type="tel" value="+39 "></div>
                   <div class="field"><label>Paese *</label><select><option selected>Italia (IT)</option></select></div>
                   <div class="field"><label>Data di nascita *</label><input type="date"></div>
@@ -309,18 +306,18 @@
                   <label><input type="radio" name="pay"> Bonifico Bancario</label>
                 </div>
                 <button class="btn-gold" style="width:100%;" onclick="document.getElementById('co-ok').classList.remove('hidden')">Completa la Prenotazione</button>
-                <div id="co-ok" class="success-banner hidden">✓ Prenotazione simulata completata! Email di conferma inviata.</div>
+                <div id="co-ok" class="success-banner hidden">✓ Prenotazione simulata completata!</div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <footer class="site-footer">
         <div class="footer-grid">
           <div><h5>ATTOM ROOMS</h5><p style="font-size:14px;">Ospitalità di charme nel cuore storico di Catania.</p></div>
-          <div><h5>Esplora</h5><ul><li>Home</li><li>Chi siamo</li><li>Camere</li><li>Servizi</li><li>Magazine</li></ul></div>
-          <div><h5>Le Camere</h5><ul><li>Camera Etna — 90€</li><li>Camera Scirocco — 110€</li><li>Il Molo di Levante — 100€</li></ul></div>
+          <div><h5>Esplora</h5><ul><li><a onclick="goPage('home')">Home</a></li><li><a onclick="goPage('about')">Chi siamo</a></li><li><a onclick="goPage('rooms')">Camere</a></li><li><a onclick="goPage('servizi')">Servizi</a></li><li><a onclick="goPage('magazine')">Magazine</a></li></ul></div>
+          <div><h5>Le Camere</h5><ul><li><a onclick="goPage('rooms')">Camera Etna — 90€</a></li><li><a onclick="goPage('rooms')">Camera Scirocco — 110€</a></li><li><a onclick="goPage('rooms')">Il Molo di Levante — 100€</a></li></ul></div>
           <div><h5>Contatti</h5><p style="font-size:14px;">Via A. di San Giuliano 54, Catania<br>+39 393 454 7809<br>attomrooms@gmail.com</p></div>
         </div>
         <div class="footer-bottom">
@@ -330,17 +327,14 @@
       </footer>
     </div>
 
-    <!-- TAB 2: ADMIN WORDPRESS VISIVO -->
-    <div id="tab-admin" class="wp-admin hidden">
+    <!-- ADMIN WORDPRESS -->
+    <div id="page-admin" class="wp-admin hidden">
       <aside class="wp-sidebar">
         <div style="padding:0 18px 14px; font-weight:700; color:#CFAA51;">WordPress Admin</div>
         <a href="#" class="wp-item">Bacheca</a>
-        <a href="#" class="wp-item">Articoli (Magazine)</a>
         <a href="#" class="wp-item active">Vachr — Prenotazioni</a>
-        <a href="#" class="wp-item">↳ Unità &amp; Calendari</a>
         <a href="#" class="wp-item">↳ Tariffe Stagionali</a>
         <a href="#" class="wp-item">↳ Servizi Extra</a>
-        <a href="#" class="wp-item">Rank Math SEO</a>
       </aside>
       <main class="wp-main">
         <div class="wp-card">
@@ -350,7 +344,6 @@
             <tbody>
               <tr><td>Camera Etna</td><td>02/12/2026</td><td>06/12/2026</td><td><input class="wp-input" value="100.00 €"></td><td>Aperto</td></tr>
               <tr><td>Camera Etna</td><td>07/12/2026</td><td>31/12/2026</td><td><input class="wp-input" value="200.00 €"></td><td>Alta Stagione</td></tr>
-              <tr><td>Camera Scirocco</td><td>01/01/2027</td><td>31/03/2027</td><td><input class="wp-input" value="110.00 €"></td><td>Tariffa Base</td></tr>
               <tr><td>Il Molo di Levante</td><td>15/08/2026</td><td>16/08/2026</td><td>—</td><td style="color:#b91c1c;">Bloccata</td></tr>
             </tbody>
           </table>
@@ -361,10 +354,10 @@
             <thead><tr><th>Servizio</th><th>Calcolo</th><th>Prezzo</th><th>Tipo</th></tr></thead>
             <tbody>
               <tr><td>Tassa di soggiorno (Comune di Catania)</td><td>Per persona / notte</td><td><input class="wp-input" value="2.00 €"></td><td>Obbligatorio</td></tr>
-              <tr><td>Transfer Aeroporto Catania Fontanarossa</td><td>Per soggiorno</td><td><input class="wp-input" value="40.00 €"></td><td>Opzionale</td></tr>
+              <tr><td>Transfer Aeroporto CTA</td><td>Per soggiorno</td><td><input class="wp-input" value="40.00 €"></td><td>Opzionale</td></tr>
               <tr><td>Rosa in camera</td><td>Per soggiorno</td><td><input class="wp-input" value="10.00 €"></td><td>Opzionale</td></tr>
               <tr><td>Mazzo di fiori in camera</td><td>Per soggiorno</td><td><input class="wp-input" value="30.00 €"></td><td>Opzionale</td></tr>
-              <tr><td>Bottiglia di champagne in camera</td><td>Per soggiorno</td><td><input class="wp-input" value="50.00 €"></td><td>Opzionale</td></tr>
+              <tr><td>Bottiglia di champagne</td><td>Per soggiorno</td><td><input class="wp-input" value="50.00 €"></td><td>Opzionale</td></tr>
             </tbody>
           </table>
         </div>
@@ -374,6 +367,18 @@
 
   <script>
     var baseNightly = 90;
+    function goPage(p) {
+      var isAdmin = (p === 'admin');
+      document.getElementById('site-shell').classList.toggle('hidden', isAdmin);
+      document.getElementById('page-admin').classList.toggle('hidden', !isAdmin);
+      document.querySelectorAll('.page-view').forEach(v => v.classList.add('hidden'));
+      if (!isAdmin) {
+        var target = document.getElementById('page-' + p);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('nav.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('data-p') === p));
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
     function selectRoom(name, rate) {
       baseNightly = rate;
       document.getElementById('co-room-title').textContent = name;
@@ -386,17 +391,8 @@
       var nights = 2;
       var tax = guests * nights * 2;
       var extras = 0;
-      document.querySelectorAll('.co-extra:checked').forEach(function(cb) {
-        extras += parseFloat(cb.getAttribute('data-price') || '0');
-      });
-      var total = (baseNightly * nights) + tax + extras;
-      document.getElementById('co-total').textContent = total.toFixed(2) + ' EUR';
-    }
-    function showTab(tab, btn) {
-      btn.parentElement.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-site').classList.toggle('hidden', tab !== 'site');
-      document.getElementById('tab-admin').classList.toggle('hidden', tab !== 'admin');
+      document.querySelectorAll('.co-extra:checked').forEach(cb => extras += parseFloat(cb.getAttribute('data-price') || '0'));
+      document.getElementById('co-total').textContent = ((baseNightly * nights) + tax + extras).toFixed(2) + ' EUR';
     }
     function setViewport(mode, btn) {
       btn.parentElement.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
